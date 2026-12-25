@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Chat — Owner & Admin Console</title>
+  <style>
+    :root { --bg: #0B121B; --card: #131E2C; --border: #203146; --teal: #00D9C0; --indigo: #6366F1; --text: #EAF1F8; --muted: #93A7BE; --danger: #F87171; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: #0E1723; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 18px; color: var(--teal); }
+    main { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .tab.active { background: var(--teal); color: #05201D; font-weight: 700; border-color: var(--teal); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .kpi { font-size: 26px; font-weight: 700; color: var(--teal); }
+    .label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    input, select, button { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0C1520; color: var(--text); }
+    button { background: var(--teal); color: #05201D; font-weight: 700; border: none; cursor: pointer; }
+    button.secondary { background: #1E3247; color: var(--text); }
+    button.danger { background: var(--danger); color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; background: #1E3247; color: var(--teal); }
+    .badge.off { color: var(--muted); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .error { color: var(--danger); font-size: 13px; margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Digital Chat · Owner &amp; Admin Console</h1>
+    <div class="row">
+      <input id="apiBase" value="http://localhost:3000" aria-label="Server URL" />
+      <button id="refreshBtn" class="secondary hidden" type="button">Refresh</button>
+      <button id="logoutBtn" class="hidden" type="button">Sign Out</button>
+    </div>
+  </header>
+  <main>
+    <section id="loginView" class="card" style="max-width:440px;margin:48px auto;">
+      <h2>Admin Sign In</h2>
+      <p class="label">Authenticate with your PLATFORM_OWNER or PLATFORM_ADMIN account.</p>
+      <div style="display:grid;gap:10px;margin-top:12px;">
+        <input id="identifier" placeholder="Email or username" />
+        <input id="password" type="password" placeholder="Password" />
+        <button id="loginBtn" type="button">Sign In to Console</button>
+      </div>
+      <div id="loginError" class="error"></div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div id="kpiGrid" class="grid"></div>
+      <div class="tabs">
+        <button class="tab active" data-panel="usersPanel" type="button">Users</button>
+        <button class="tab" data-panel="reportsPanel" type="button">Reports Queue</button>
+        <button class="tab" data-panel="providersPanel" type="button">Passport Providers</button>
+        <button class="tab" data-panel="auditPanel" type="button">Audit Logs</button>
+        <button class="tab" data-panel="healthPanel" type="button">System Health</button>
+      </div>
+
+      <div id="usersPanel" class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3>User Management</h3>
+          <div class="row">
+            <input id="userSearch" placeholder="Search email / username..." />
+            <button id="userSearchBtn" class="secondary" type="button">Search</button>
+          </div>
+        </div>
+        <div id="usersWrap"></div>
+      </div>
+
+      <div id="reportsPanel" class="card hidden">
+        <h3>Open Reports &amp; Moderation Queue</h3>
+        <div id="reportsWrap"></div>
+      </div>
+
+      <div id="providersPanel" class="card hidden">
+        <h3>Passport.js Auth Provider Registry</h3>
+        <div id="providersWrap"></div>
+      </div>
+
+      <div id="auditPanel" class="card hidden">
+        <h3>Immutable Audit Logs</h3>
+        <div id="auditWrap"></div>
+      </div>
+
+      <div id="healthPanel" class="card hidden">
+        <div class="row" style="justify-content:space-between;">
+          <h3>Platform Health &amp; Controls</h3>
+          <button id="checkHealthBtn" class="secondary" type="button">Run /health Check</button>
+        </div>
+        <div id="healthWrap" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

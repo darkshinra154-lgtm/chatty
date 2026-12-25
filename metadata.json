@@ -1,0 +1,6 @@
+{
+  "name": "Digital Chat",
+  "description": "Independent real-time social messaging platform with native Android Compose UI, Node.js Express backend, PostgreSQL schema, Passport.js modular authentication, Socket.IO realtime engine, WebRTC signaling, communities, channels, statuses, business tools, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

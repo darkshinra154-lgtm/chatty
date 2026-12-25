@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Digital Chat</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_updates">Updates</string>
+    <string name="tab_calls">Calls</string>
+    <string name="tab_settings">Settings</string>
+</resources>
